@@ -420,3 +420,26 @@ func TestRenderingAnErrorLeavesItsSentinelAlone(t *testing.T) {
 		t.Fatalf("rendering wrote %v into the sentinel's members", sentinel.Detail)
 	}
 }
+
+func TestNotDeployed503DoesNotReportServerFault(t *testing.T) {
+	var reported []fault.Fault
+	SetHooks(Hooks{ReportFault: func(f fault.Fault) { reported = append(reported, f) }})
+	t.Cleanup(func() { SetHooks(Hooks{}) })
+
+	status, _ := getThing(t, &zip.HTTPError{
+		Status: http.StatusServiceUnavailable,
+		Code:   "bot_runtime_not_deployed",
+		Msg:    "bots: no bot runtime is deployed here",
+	})
+	if status != http.StatusServiceUnavailable {
+		t.Fatalf("status = %d, want 503", status)
+	}
+	if len(reported) != 0 {
+		t.Fatalf("retired runtime 503 reported %d server faults, want 0: %+v", len(reported), reported)
+	}
+
+	status, _ = getThing(t, &zip.HTTPError{Status: http.StatusBadGateway, Msg: "upstream down"})
+	if status != http.StatusBadGateway || len(reported) != 1 {
+		t.Fatalf("real 502 reported %d faults (status %d), want 1", len(reported), status)
+	}
+}

@@ -1084,7 +1084,7 @@ func (s *Store) UpdateSession(ctx context.Context, x Session) error {
 	if n == 0 {
 		return errSessionNotFound
 	}
-	if ended && !isInterpreterScriptExit(x.Error) {
+	if ended && !isCallerSessionError(x.Error) {
 		f := fault.Ended(x.Agent, x.Error)
 		f.Request = x.ID // the run's own id, so whoever started it can tell it ended
 		cloud.ReportFault(f)
@@ -1092,13 +1092,16 @@ func (s *Store) UpdateSession(ctx context.Context, x Session) error {
 	return nil
 }
 
-// isInterpreterScriptExit reports a normal non-zero exit from a user-supplied
-// python or node program (e.g. SyntaxError, subprocess.CalledProcessError).
-// Those belong to the caller's code rather than the cloud platform; signal kills
-// ("was killed by …") and sandbox/lease errors still report as platform faults.
-func isInterpreterScriptExit(reason string) bool {
+// isCallerSessionError reports session errors caused by caller code, missing CLI
+// tools on a user's own machine, or 409 concurrency refusals rather than a Cloud
+// platform fault. Signal kills ("was killed by …"), harness crashes, and sandbox
+// or lease failures still report as platform faults.
+func isCallerSessionError(reason string) bool {
 	r := strings.TrimSpace(reason)
-	return strings.HasPrefix(r, "the python harness exited ") || strings.HasPrefix(r, "the node harness exited ")
+	return strings.HasPrefix(r, "the python harness exited ") ||
+		strings.HasPrefix(r, "the node harness exited ") ||
+		strings.Contains(r, "coding agent is not installed (not on PATH)") ||
+		strings.Contains(r, "another run is still working in ")
 }
 
 // statusLookback is how many of the newest status events endedWhy reads.

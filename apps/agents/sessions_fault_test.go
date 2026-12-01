@@ -56,11 +56,14 @@ func TestInterpreterScriptExitDoesNotReportPlatformFault(t *testing.T) {
 		s := testSessionStore(t)
 		ctx := context.Background()
 
-		// User script exits in python/node harnesses are caller-code failures, not cloud faults.
+		// User script exits in python/node harnesses, missing local CLI agents on a
+		// user's own laptop, and 409 sandbox-busy refusals are caller-side, not cloud faults.
 		for _, reason := range []string{
 			"the python harness exited 1: SyntaxError: unterminated triple-quoted string literal",
 			"the python harness exited 1: subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'pip', 'install']' returned non-zero exit status 1.",
 			"the node harness exited 1: ReferenceError: foo is not defined",
+			"the `claude` coding agent is not installed (not on PATH) — install it (`curl -fsSL hanzo.sh | sh` installs `dev`), or name another tool: `hanzo dev`, `hanzo dev --claude`, `--codex`, `--agy` or `--cursor`",
+			"coding: another run is still working in the sandbox of sess_077ebdeb5444162f21dfc10b4306db68; stop it or let it finish before carrying it on: agents: another run is still working in that sandbox; stop it or let it finish first",
 		} {
 			id := "sess_" + mint.ID("py")
 			x := mkSession("acme", id, "", id)

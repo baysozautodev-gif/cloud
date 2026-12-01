@@ -70,6 +70,9 @@ func TestAddressFindsWatchedAndMissesUnwatched(t *testing.T) {
 	if got, ok := address("hanzo-mpc"); ok {
 		t.Fatalf("hanzo-mpc has no Deployment; it must not be watched, got %q", got)
 	}
+	if got, ok := address("bot-gateway"); ok {
+		t.Fatalf("bot-gateway was retired in universe#232; it must not be watched, got %q", got)
+	}
 	if _, ok := address(""); ok {
 		t.Fatal("the empty name must never resolve to an address")
 	}
@@ -292,10 +295,12 @@ func TestResolveServiceLeavesUnwatchedWorkloadsWithoutAnAddress(t *testing.T) {
 	}
 }
 
-// hanzo-mpc names no workload, so it is not a product either.
+// hanzo-mpc and bot-gateway name retired workloads, so neither resolves.
 func TestRetiredWorkloadDoesNotResolve(t *testing.T) {
-	if _, ok := resolveService("hanzo-mpc"); ok {
-		t.Fatal("hanzo-mpc has no Deployment; resolving it invites a probe of a dead address")
+	for _, retired := range []string{"hanzo-mpc", "bot-gateway"} {
+		if _, ok := resolveService(retired); ok {
+			t.Fatalf("%s has no Deployment; resolving it invites a probe of a dead address", retired)
+		}
 	}
 }
 

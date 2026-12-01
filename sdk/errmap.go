@@ -336,7 +336,7 @@ func ErrorHandler(c fiber.Ctx, err error) error {
 	// pattern, a site and a sentence. Its fingerprint rides the body below.
 	f := fault.Request(c.Method(), route, he.Status, he.Code, err)
 	f.Request = c.Get("X-Request-Id")
-	if he.Status >= 500 {
+	if he.Status >= 500 && he.Code != "bot_runtime_not_deployed" {
 		faultLog.Error("request failed",
 			"status", he.Status,
 			"method", c.Method(),
@@ -346,6 +346,8 @@ func ErrorHandler(c fiber.Ctx, err error) error {
 			"err", err)
 		// A 5xx is ours, so it is also stated on the event plane, where it is
 		// grouped by this fingerprint and counted (internal/host/faults.go).
+		// Expected retired-topology 503s (bot_runtime_not_deployed) are excluded so
+		// probes/UI polls on retired runtimes do not file recurring server_error issues.
 		ReportFault(f)
 	}
 	// A handler that CHOSE its sentence is not second-guessed about what it says —
