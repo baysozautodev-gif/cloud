@@ -1880,6 +1880,19 @@
    "post_research_studies"
   ]
  },
+ "review": {
+  "ops": [
+   "create_review_site",
+   "create_review_upload",
+   "delete_review",
+   "get_review_rating",
+   "list_product_reviews",
+   "list_review_sites",
+   "list_reviews",
+   "moderate_review",
+   "submit_review"
+  ]
+ },
  "reward": {
   "ops": [
    "get_reward_me_posts",

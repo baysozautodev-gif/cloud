@@ -7508,6 +7508,48 @@
    "doc": "Records the questions runs were run to answer, and the\nfindings they reached. A study is what keeps a run from being read as a\nstandalone score."
   }
  ],
+ "review": [
+  {
+   "id": "create_review_site",
+   "doc": "Makes a site the org's storefront sends reviews from and shows them\non. Making one that exists answers it unchanged. Org admins only."
+  },
+  {
+   "id": "create_review_upload",
+   "doc": "Signs a form a buyer posts one photo through: a JPEG of at most 2 MB,\nfor a product of an order they prove with its number and email. The key it\nanswers goes in the review's photos; at most four go in one review. No\ncredential is needed."
+  },
+  {
+   "id": "delete_review",
+   "doc": "Erases one review. Its photos stay in the org's bucket, where no\nlink to them is signed again. Org admins only."
+  },
+  {
+   "id": "get_review_rating",
+   "doc": "Is what a product's published reviews add up to: how many, their mean\nrating and how many gave each rating. A product nobody has reviewed, or one\nwhose reviews are all still waiting, is a count of 0. No credential is needed.",
+   "read": true
+  },
+  {
+   "id": "list_product_reviews",
+   "doc": "Is a page of one product's published reviews, newest first, ten\nat a time, each with links to its photos. A review that is waiting or was\nrejected is never in it. No credential is needed.",
+   "read": true
+  },
+  {
+   "id": "list_review_sites",
+   "doc": "Lists the org's sites. Org admins only.",
+   "read": true
+  },
+  {
+   "id": "list_reviews",
+   "doc": "Is a page of the org's reviews, newest first, fifty at a time:\nthe moderation queue when asked for status pending. Org admins only.",
+   "read": true
+  },
+  {
+   "id": "moderate_review",
+   "doc": "Publishes, rejects or returns to pending one review, or sets the\nshop's reply to it. A rejection needs a reason. Org admins only."
+  },
+  {
+   "id": "submit_review",
+   "doc": "Receives a buyer's review of one product of their order. The order's\nnumber and email must match a fulfilled order of that product in the shop's\nconnected store; any mismatch is the same 403, so the answer says nothing\nabout which part was wrong. One order holds one review of each product: a\nsecond is a 409. Every review waits as pending until the shop publishes it.\nNo credential is needed."
+  }
+ ],
  "reward": [
   {
    "id": "get_reward_me_posts",
