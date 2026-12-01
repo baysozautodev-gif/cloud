@@ -9,12 +9,23 @@ import (
 	"github.com/hanzoai/cloud/sdk/plane"
 )
 
+// App is the peer's name, which is also the socket it answers on. It is the
+// ONE place this package spells it.
 const App = "finance"
 
+// Ops is every op this peer answers, in the spelling the wire uses.
+//
+// It exists so a test can hold this generated surface against the LIVE plane
+// registry and fail when they disagree — which is what lets this be generated
+// from source without the document drifting away from the program. See
+// plane_registry_test.go.
 var Ops = []string{
 	client.FinanceFigures,
 }
 
+// FinanceFigures the caller's headline ledger figures.
+//
+// Calls client.FinanceFigures on finance over the peer plane.
 func FinanceFigures(ctx context.Context, in *client.FiguresIn) (*client.FiguresOut, error) {
 	return plane.Call[client.FiguresIn, client.FiguresOut](ctx, App, client.FinanceFigures, in)
 }

@@ -110,7 +110,7 @@ func (invoiceOps) list(ctx context.Context, in *client.InvoicesIn) (*client.Invo
 	if !exists {
 		return &client.Invoices{Rows: []client.BillingInvoice{}}, nil
 	}
-	rows, ierr := commercebilling.ListInvoices(ctx, org, in.Subject, in.Status, in.SubscriptionID, in.Limit, offset)
+	rows, ierr := commercebilling.ListInvoices(ctx, org, in.Subject, in.Status, in.SubscriptionID, "", in.Limit, offset)
 	if ierr != nil {
 		return nil, zip.Errorf(502, "invoices: %v", ierr)
 	}

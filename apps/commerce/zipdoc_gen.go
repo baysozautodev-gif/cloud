@@ -642,6 +642,7 @@ func init() {
 			"Collected.reason":             "Reason explains a decline or partial collection. Empty on success.",
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",
@@ -683,6 +684,7 @@ func init() {
 		Fields: map[string]string{
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",
@@ -730,6 +732,7 @@ func init() {
 			"AuthenticationStep.quote":          "Quote is the price the buyer is authenticating at.",
 			"Invoice.amountDueCents":            "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":           "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":                 "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":                 "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":                  "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":             "CustomerEmail is where it is sent.",
@@ -782,6 +785,7 @@ func init() {
 		Fields: map[string]string{
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",
@@ -825,6 +829,7 @@ func init() {
 		Fields: map[string]string{
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",
@@ -871,6 +876,7 @@ func init() {
 			"AgentPayment.status":          "Status is paid, declined or authentication_required.",
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",
@@ -910,6 +916,7 @@ func init() {
 		Fields: map[string]string{
 			"Invoice.amountDueCents":       "AmountDueCents is what remains collectible.",
 			"Invoice.amountPaidCents":      "AmountPaidCents is what has been collected so far.",
+			"Invoice.clientRef":            "ClientRef is the optional caller-supplied reference stored on the invoice.",
 			"Invoice.createdAt":            "CreatedAt is when the draft was raised, RFC3339.",
 			"Invoice.currency":             "Currency is the ISO 4217 code.",
 			"Invoice.customerEmail":        "CustomerEmail is where it is sent.",

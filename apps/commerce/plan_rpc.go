@@ -328,7 +328,7 @@ var paidInvoicesOf = commercebilling.ListInvoices
 // invoicePaid is when a subscription's latest paid invoice was paid; zero when none
 // was, or when they did not read.
 func invoicePaid(ctx context.Context, org *organization.Organization, sub string) (time.Time, error) {
-	invs, err := paidInvoicesOf(ctx, org, "", "paid", sub, lastInvoices, 0)
+	invs, err := paidInvoicesOf(ctx, org, "", "paid", sub, "", lastInvoices, 0)
 	if err != nil {
 		return time.Time{}, err
 	}

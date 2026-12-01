@@ -173,8 +173,8 @@ func checkPlan(in *client.PlanSet) error {
 		return zip.ErrBadRequest("name is required")
 	case in.Category == "":
 		return zip.ErrBadRequest("category is required")
-	case in.Interval != string(commercetypes.Monthly) && in.Interval != string(commercetypes.Yearly):
-		return zip.ErrBadRequest("interval: month or year")
+	case in.Interval != string(commercetypes.Monthly) && in.Interval != string(commercetypes.Yearly) && in.Interval != string(commercetypes.OneTime):
+		return zip.ErrBadRequest("interval: month, year, or one_time")
 	case !slices.Contains(statuses, in.Status):
 		return zip.ErrBadRequest("status: " + strings.Join(statuses, ", "))
 	case in.Price < 0 || in.AnnualTotal < 0:

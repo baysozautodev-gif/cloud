@@ -398,7 +398,7 @@ func mirrorOrgInvoices(org *organization.Organization) {
 		defer func() { _ = recover() }()
 		ctx, cancel := context.WithTimeout(context.Background(), fleetMirrorTimeout)
 		defer cancel()
-		list, err := commercebilling.ListInvoices(ctx, org, "", "", "", 200, 0)
+		list, err := commercebilling.ListInvoices(ctx, org, "", "", "", "", 200, 0)
 		if err != nil || len(list) == 0 {
 			return
 		}

@@ -98,6 +98,8 @@ type InvoiceRef struct {
 type Invoice struct {
 	// ID is the invoice id — what the issue, collect and void ops address.
 	ID string `json:"id"`
+	// ClientRef is the optional caller-supplied reference stored on the invoice.
+	ClientRef string `json:"clientRef,omitempty"`
 	// Number is the human-facing invoice number, e.g. "INV-0042". A draft has
 	// none; issuing assigns it.
 	Number string `json:"number,omitempty"`

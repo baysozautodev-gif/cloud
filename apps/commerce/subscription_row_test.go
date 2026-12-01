@@ -218,7 +218,7 @@ func TestAPlanWhoseInvoicesDoNotReadStillReads(t *testing.T) {
 		t.Fatalf("record: %v", err)
 	}
 	was := paidInvoicesOf
-	paidInvoicesOf = func(context.Context, *organization.Organization, string, string, string, int, int) ([]commercebilling.Invoice, error) {
+	paidInvoicesOf = func(context.Context, *organization.Organization, string, string, string, string, int, int) ([]commercebilling.Invoice, error) {
 		return nil, errors.New("invoices: the store did not answer")
 	}
 	t.Cleanup(func() { paidInvoicesOf = was })

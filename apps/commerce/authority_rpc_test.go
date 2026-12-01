@@ -328,7 +328,7 @@ func TestEveryRungTheSeedSellsIncludesItsUsage(t *testing.T) {
 		}
 	}
 	for _, r := range rows {
-		if !r.Listed() || r.Price <= 0 || r.ContactSales || !covered[r.Category] {
+		if !r.Listed() || r.Price <= 0 || r.ContactSales || !covered[r.Category] || string(r.Interval) == "one_time" {
 			continue
 		}
 		if _, ok := flags.CarriedPlans[r.Slug]; !ok {
